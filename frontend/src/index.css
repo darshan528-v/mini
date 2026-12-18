@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --vf-bg: #050b25;
+    --vf-bg-secondary: #0b1740;
+    --vf-blue: #087bff;
+    --vf-cyan: #00d9ff;
+    --vf-purple: #8b2cff;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #050b25;
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  }
+}
+
+/* Premium SaaS Glassmorphism & Neon Effects */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 23, 64, 0.72) 0%,
+    rgba(5, 11, 37, 0.85) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 217, 255, 0.18);
+  box-shadow:
+    0 10px 40px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 217, 255, 0.45);
+  box-shadow:
+    0 16px 48px -12px rgba(8, 123, 255, 0.32),
+    0 0 24px rgba(0, 217, 255, 0.15);
+}
+
+.neon-btn {
+  background: linear-gradient(135deg, #087bff 0%, #00d9ff 100%);
+  box-shadow:
+    0 0 24px rgba(8, 123, 255, 0.45),
+    0 0 12px rgba(0, 217, 255, 0.28);
+  transition: all 0.25s ease;
+}
+
+.neon-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 34px rgba(0, 217, 255, 0.65),
+    0 0 18px rgba(8, 123, 255, 0.5);
+}
+
+.neon-btn-purple {
+  background: linear-gradient(135deg, #087bff 0%, #8b2cff 100%);
+  box-shadow: 0 0 24px rgba(139, 44, 255, 0.38);
+  transition: all 0.25s ease;
+}
+
+.neon-btn-purple:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 34px rgba(139, 44, 255, 0.6);
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes scan-line {
+  0% {
+    top: 8%;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    top: 88%;
+    opacity: 0.2;
+  }
+}
+
+.animate-scan-line {
+  animation: scan-line 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
